@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UX Friction Detector – Demo Site</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 2rem; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+    h1 { color: #1a1a2e; }
+    .card { background: #f5f5f5; padding: 1.5rem; border-radius: 12px; margin: 1rem 0; cursor: pointer; }
+    .card:hover { background: #eee; }
+    .fake-button { display: inline-block; padding: 0.5rem 1rem; background: #4a90d9; color: white; border-radius: 8px; margin: 0.5rem 0.5rem 0.5rem 0; }
+    img { max-width: 100%; height: auto; border-radius: 8px; margin: 1rem 0; }
+    .non-clickable-image { cursor: default; }
+    .instructions { background: #e8f4fc; padding: 1rem; border-radius: 8px; margin: 1rem 0; font-size: 0.95rem; }
+    footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #ddd; color: #666; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>UX Friction Detector – Demo Site</h1>
+  <p>This page has the tracker script embedded. Interact with the elements below to generate events. Then open the dashboard to see rage clicks, dead clicks, and AI suggestions.</p>
+
+  <div class="instructions">
+    <strong>Try this:</strong> Click repeatedly on the image or on the gray cards (they look clickable but some are not). Scroll partway and leave. The dashboard will detect rage clicks, dead clicks, and scroll abandonment.
+  </div>
+
+  <section>
+    <h2>Clickable button</h2>
+    <button type="button" class="fake-button" onclick="alert('Button works!')">I am a real button</button>
+  </section>
+
+  <section>
+    <h2>Non-clickable image (often causes rage clicks)</h2>
+    <img class="non-clickable-image" src="https://picsum.photos/600/300" alt="Demo" width="600" height="300" />
+  </section>
+
+  <section>
+    <h2>Cards that look clickable but are just divs</h2>
+    <div class="card">Card 1 – I am a div, not a link</div>
+    <div class="card">Card 2 – Click me many times to create rage clicks</div>
+    <div class="card">Card 3 – No href or onclick</div>
+  </section>
+
+  <section>
+    <h2>Real link</h2>
+    <a href="#top">Back to top (real link)</a>
+  </section>
+
+  <section style="height: 400px;">
+    <h2>Scroll area</h2>
+    <p>Scroll down this page and stop halfway to simulate scroll abandonment. The tracker records scroll depth.</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+  </section>
+
+  <footer>
+    <p>Tracker is active. Events are sent to the backend. Open the dashboard to view friction reports and AI suggestions.</p>
+  </footer>
+
+  <script>
+    window.UX_FRICTION_API = 'http://localhost:3001';
+    window.UX_FRICTION_WEBSITE_ID = 'demo';
+  </script>
+  <script src="http://localhost:3001/tracker/tracker.js"></script>
+</body>
+</html>
