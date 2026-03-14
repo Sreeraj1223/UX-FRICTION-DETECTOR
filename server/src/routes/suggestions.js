@@ -3,14 +3,12 @@ import OpenAI from 'openai';
 import { getLatestReport } from '../services/frictionEngine.js';
 
 const router = express.Router();
-let openai = null;
+const openai = process.env.OPENAI_API_KEY
+  ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+  : null;
 
 router.get('/:websiteId', async (req, res) => {
   try {
-    if (!openai && process.env.OPENAI_API_KEY) {
-      openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-    }
-
     const report = await getLatestReport(req.params.websiteId);
     if (!report) return res.status(404).json({ error: 'No friction report found. Generate a report first.' });
 
@@ -32,7 +30,7 @@ Report summary:
 - Rage clicks (same spot clicked 5+ times): ${report.rageClicks?.length || 0} zones. Examples: ${JSON.stringify((report.rageClicks || []).slice(0, 3))}
 - Dead clicks (clicks on non-interactive elements): ${report.deadClicks?.length || 0}. Examples: ${JSON.stringify((report.deadClicks || []).slice(0, 3))}
 - Scroll abandonment (low scroll depth): ${(report.scrollAbandonment || []).length} pages. Examples: ${JSON.stringify((report.scrollAbandonment || []).slice(0, 2))}
-- Alerts: ${JSON.stringify((report.alerts || []).slice(0, 5))}
+- Alerts: ${JSON.stringify((report.alerts || []).slice(0, 5).map(a => JSON.parse(a)))}
 
 Respond with a JSON array of strings, each string one suggestion. Example: ["Suggestion 1", "Suggestion 2"]. No other text.`;
 

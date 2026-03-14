@@ -33,13 +33,7 @@ const frictionReportSchema = new mongoose.Schema({
     count: Number,
     pageUrl: String,
   }],
-  alerts: [{
-    type: { type: String },
-    message: String,
-    severity: String,
-    elementSelector: String,
-    count: Number,
-  }],
+  alerts: [String],
 });
 
 frictionReportSchema.index({ websiteId: 1, generatedAt: -1 });

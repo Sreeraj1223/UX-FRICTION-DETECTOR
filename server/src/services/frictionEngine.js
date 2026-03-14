@@ -90,13 +90,13 @@ export async function generateFrictionReport(websiteId, timeRangeHours = 24) {
   // Alerts
   const alerts = [];
   rageClicks.slice(0, 5).forEach((r) => {
-    alerts.push({ type: 'rage_click', message: `Rage click detected (${r.count} clicks)`, severity: 'high', elementSelector: r.elementTag, count: r.count });
+    alerts.push(JSON.stringify({ type: 'rage_click', message: `Rage click detected (${r.count} clicks)`, severity: 'high', elementSelector: r.elementTag, count: r.count }));
   });
   deadClicks.slice(0, 5).forEach((d) => {
-    alerts.push({ type: 'dead_click', message: `Dead click on ${d.elementTag}`, severity: 'medium', elementSelector: d.elementTag, count: d.count });
+    alerts.push(JSON.stringify({ type: 'dead_click', message: `Dead click on ${d.elementTag}`, severity: 'medium', elementSelector: d.elementTag, count: d.count }));
   });
   scrollAbandonment.slice(0, 3).forEach((s) => {
-    alerts.push({ type: 'scroll_abandonment', message: `Low scroll depth (${s.avgScrollDepth}%) on page`, severity: 'medium', elementSelector: s.pageUrl, count: s.sessions });
+    alerts.push(JSON.stringify({ type: 'scroll_abandonment', message: `Low scroll depth (${s.avgScrollDepth}%) on page`, severity: 'medium', elementSelector: s.pageUrl, count: s.sessions }));
   });
 
   // UX Health Score 0-100 (penalize rage, dead clicks, scroll abandonment)
