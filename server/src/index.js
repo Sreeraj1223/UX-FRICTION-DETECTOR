@@ -8,6 +8,7 @@ import eventsRouter from './routes/events.js';
 import frictionRouter from './routes/friction.js';
 import suggestionsRouter from './routes/suggestions.js';
 import websitesRouter from './routes/websites.js';
+import autofixRouter from './routes/autofix.js';
 
 dotenv.config();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -27,6 +28,7 @@ app.use('/api/events', eventsRouter);
 app.use('/api/friction', frictionRouter);
 app.use('/api/suggestions', suggestionsRouter);
 app.use('/api/websites', websitesRouter);
+app.use('/api/autofix', autofixRouter);
 
 // Health check
 app.get('/api/health', (req, res) => {

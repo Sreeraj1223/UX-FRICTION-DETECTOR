@@ -34,7 +34,7 @@ const frictionReportSchema = new mongoose.Schema({
     pageUrl: String,
   }],
   alerts: [{
-    type: String,
+    type: { type: String },
     message: String,
     severity: String,
     elementSelector: String,

@@ -1,5 +1,8 @@
+import AIFixer from './AIFixer';
+
 export default function FrictionAlerts({ report, loading }) {
   const alerts = report?.alerts || [];
+  const websiteId = report?.websiteId;
   const severityStyles = {
     high: 'border-red-500/30 bg-red-500/10 text-red-300',
     medium: 'border-amber-500/30 bg-amber-500/10 text-amber-300',
@@ -28,6 +31,7 @@ export default function FrictionAlerts({ report, loading }) {
               {alert.elementSelector && (
                 <p className="mt-1 text-xs opacity-80">Element: {alert.elementSelector}</p>
               )}
+              <AIFixer alert={alert} websiteId={websiteId} />
             </div>
           ))
         )}
