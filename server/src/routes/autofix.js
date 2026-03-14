@@ -2,12 +2,14 @@ import express from 'express';
 import OpenAI from 'openai';
 
 const router = express.Router();
-const openai = process.env.OPENAI_API_KEY
-  ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
-  : null;
+let openai = null;
 
 router.post('/generate', async (req, res) => {
   try {
+    if (!openai && process.env.OPENAI_API_KEY) {
+      openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+    }
+
     const { alert, websiteId } = req.body;
     
     if (!alert) {

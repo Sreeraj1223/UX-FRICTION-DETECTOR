@@ -3,12 +3,14 @@ import OpenAI from 'openai';
 import { getLatestReport } from '../services/frictionEngine.js';
 
 const router = express.Router();
-const openai = process.env.OPENAI_API_KEY
-  ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
-  : null;
+let openai = null;
 
 router.get('/:websiteId', async (req, res) => {
   try {
+    if (!openai && process.env.OPENAI_API_KEY) {
+      openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+    }
+
     const report = await getLatestReport(req.params.websiteId);
     if (!report) return res.status(404).json({ error: 'No friction report found. Generate a report first.' });
 
